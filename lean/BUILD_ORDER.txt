@@ -1,0 +1,48 @@
+# Dependency order of the recorded build: one wave per line, at most four files per wave;
+# every file imports only files of earlier waves (and Mathlib).
+ 1: MLNC/Kron.lean MLNC/Spec.lean MLNC/Spec7.lean PaperIV/Cdq.lean
+ 2: PaperIV/MultilinDefs.lean TensorRanksII/NcrkDefs.lean
+ 3: MLNC/Alt3Syz.lean MLNC/Blowup.lean MLNC/Spec2.lean MLNC/Spec3.lean
+ 4: MLNC/Spec4.lean MLNC/Toeplitz.lean MLNC/Wedge.lean PaperIV/RankMinor.lean
+ 5: PaperIV/Table2.lean PaperVI/InstCert.lean TensorRanksII/NcrkG.lean TensorRanksII/NcrkTransport.lean
+ 6: MLNC/CrOneAux.lean MLNC/FieldInvA.lean MLNC/HigherId.lean MLNC/Spec5.lean
+ 7: MLNC/Spec6.lean MLNC/TightRanks.lean MLNC/TightSup.lean PaperIV/Nonvanish.lean
+ 8: TensorRanksII/NcrkBlock.lean
+ 9: MLNC/CrOne.lean MLNC/FieldInvB.lean MLNC/HigherId2.lean MLNC/Spec8.lean
+10: PaperIV/Thm13Part1.lean TensorRanksII/NcrkRec.lean
+11: MLNC/FieldInv.lean MLNC/Popcount.lean MLNC/Spec9.lean PaperIV/Thm13Part2.lean
+12: TensorRanksII/NcrkPopcount.lean
+13: MLNC/Dim3Exact.lean MLNC/PopcountF.lean MLNC/PrIface.lean PaperIV/Thm13PR.lean
+14: TensorRanksII/NcrkRank2.lean
+15: Bridge/Iface.lean MLNC/PrAccount.lean MLNC/PrConvAux.lean MLNC/PrPolyAux.lean
+16: MLNC/PrShift.lean MLNC/PrUbMain.lean TensorRanksII/NcrkRank2Prim.lean
+17: MLNC/PrConv.lean MLNC/PrPoly.lean MLNC/PrReduce.lean TensorRanksII/NcrkRank2Struct.lean
+18: Bridge/Mmax.lean MLNC/PrCons.lean TensorRanksII/NcrkGBound.lean
+19: MLNC/Main.lean PaperIV/H12.lean PaperIV/Rig4Infra.lean
+20: PaperIV/Rig4Dual.lean
+21: PaperIV/Rig4Lin.lean
+22: PaperIV/Rig4M9a.lean
+23: PaperIV/Rig4M9.lean
+24: PaperIV/M9.lean
+25: PaperIV/Rig4RPQ.lean
+26: PaperIV/Rig4Gen.lean
+27: PaperIV/Rig4A.lean
+28: PaperIV/Rig4B.lean
+29: PaperIV/Rig4C.lean
+30: PaperIV/Rig4D.lean
+31: PaperIV/Rig4E.lean
+32: PaperIV/Rig4F.lean
+33: PaperIV/Rig4Final.lean
+34: PaperVI/H13.lean
+35: PaperVI/Statements.lean
+36: PaperVI/GenCases.lean
+37: PaperVI/Seven.lean
+38: PaperVI/Span.lean
+39: PaperVI/Residual.lean
+40: PaperVI/M11QFacts.lean
+41: PaperVI/M11Upper.lean
+42: PaperVI/CompIneq.lean PaperVI/H17.lean PaperVI/Lower.lean
+43: PaperVI/Instanton.lean PaperVI/Reduction.lean
+44: PaperVI/Core9.lean
+45: PaperVI/Exact1213.lean
+46: PaperVICheck/AxPaperVI.lean
