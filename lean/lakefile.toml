@@ -1,6 +1,6 @@
 name = "PaperVI"
-version = "1.0.0"
-defaultTargets = ["TensorRanksII", "MLNC", "PaperIV", "Bridge", "PaperVI", "PaperVICheck"]
+version = "2.0.0"
+defaultTargets = ["TensorRanksII", "MLNC", "PaperIV", "Bridge", "PaperVI", "PaperIII", "PaperVII", "PaperVICheck"]
 
 [leanOptions]
 autoImplicit = false
@@ -34,3 +34,11 @@ globs = ["PaperVI.+"]
 [[lean_lib]]
 name = "PaperVICheck"
 globs = ["PaperVICheck.+"]
+
+[[lean_lib]]
+name = "PaperIII"
+globs = ["PaperIII.+"]
+
+[[lean_lib]]
+name = "PaperVII"
+globs = ["PaperVII.+"]

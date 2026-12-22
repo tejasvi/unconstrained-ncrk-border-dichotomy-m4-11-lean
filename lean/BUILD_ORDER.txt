@@ -1,48 +1,66 @@
-# Dependency order of the recorded build: one wave per line, at most four files per wave;
-# every file imports only files of earlier waves (and Mathlib).
- 1: MLNC/Kron.lean MLNC/Spec.lean MLNC/Spec7.lean PaperIV/Cdq.lean
- 2: PaperIV/MultilinDefs.lean TensorRanksII/NcrkDefs.lean
- 3: MLNC/Alt3Syz.lean MLNC/Blowup.lean MLNC/Spec2.lean MLNC/Spec3.lean
- 4: MLNC/Spec4.lean MLNC/Toeplitz.lean MLNC/Wedge.lean PaperIV/RankMinor.lean
- 5: PaperIV/Table2.lean PaperVI/InstCert.lean TensorRanksII/NcrkG.lean TensorRanksII/NcrkTransport.lean
- 6: MLNC/CrOneAux.lean MLNC/FieldInvA.lean MLNC/HigherId.lean MLNC/Spec5.lean
- 7: MLNC/Spec6.lean MLNC/TightRanks.lean MLNC/TightSup.lean PaperIV/Nonvanish.lean
- 8: TensorRanksII/NcrkBlock.lean
- 9: MLNC/CrOne.lean MLNC/FieldInvB.lean MLNC/HigherId2.lean MLNC/Spec8.lean
-10: PaperIV/Thm13Part1.lean TensorRanksII/NcrkRec.lean
-11: MLNC/FieldInv.lean MLNC/Popcount.lean MLNC/Spec9.lean PaperIV/Thm13Part2.lean
-12: TensorRanksII/NcrkPopcount.lean
-13: MLNC/Dim3Exact.lean MLNC/PopcountF.lean MLNC/PrIface.lean PaperIV/Thm13PR.lean
-14: TensorRanksII/NcrkRank2.lean
-15: Bridge/Iface.lean MLNC/PrAccount.lean MLNC/PrConvAux.lean MLNC/PrPolyAux.lean
-16: MLNC/PrShift.lean MLNC/PrUbMain.lean TensorRanksII/NcrkRank2Prim.lean
-17: MLNC/PrConv.lean MLNC/PrPoly.lean MLNC/PrReduce.lean TensorRanksII/NcrkRank2Struct.lean
-18: Bridge/Mmax.lean MLNC/PrCons.lean TensorRanksII/NcrkGBound.lean
-19: MLNC/Main.lean PaperIV/H12.lean PaperIV/Rig4Infra.lean
-20: PaperIV/Rig4Dual.lean
-21: PaperIV/Rig4Lin.lean
-22: PaperIV/Rig4M9a.lean
-23: PaperIV/Rig4M9.lean
-24: PaperIV/M9.lean
-25: PaperIV/Rig4RPQ.lean
-26: PaperIV/Rig4Gen.lean
-27: PaperIV/Rig4A.lean
-28: PaperIV/Rig4B.lean
-29: PaperIV/Rig4C.lean
-30: PaperIV/Rig4D.lean
-31: PaperIV/Rig4E.lean
-32: PaperIV/Rig4F.lean
-33: PaperIV/Rig4Final.lean
-34: PaperVI/H13.lean
-35: PaperVI/Statements.lean
-36: PaperVI/GenCases.lean
-37: PaperVI/Seven.lean
-38: PaperVI/Span.lean
-39: PaperVI/Residual.lean
-40: PaperVI/M11QFacts.lean
-41: PaperVI/M11Upper.lean
-42: PaperVI/CompIneq.lean PaperVI/H17.lean PaperVI/Lower.lean
-43: PaperVI/Instanton.lean PaperVI/Reduction.lean
-44: PaperVI/Core9.lean
-45: PaperVI/Exact1213.lean
-46: PaperVICheck/AxPaperVI.lean
+# A dependency order of the modules: one wave per line, at most four files per wave;
+# every file imports only files of earlier waves (and Mathlib). The recorded build compiled at most four files
+# at a time, each once all its imports were compiled.
+ 1: MLNC/Spec.lean PaperIV/MultilinDefs.lean TensorRanksII/NcrkDefs.lean MLNC/Spec7.lean
+ 2: MLNC/Spec3.lean MLNC/Spec2.lean PaperIV/RankMinor.lean TensorRanksII/NcrkTransport.lean
+ 3: MLNC/Spec5.lean PaperIV/Nonvanish.lean TensorRanksII/NcrkBlock.lean MLNC/Blowup.lean
+ 4: MLNC/Spec8.lean PaperIV/Thm13Part1.lean TensorRanksII/NcrkRec.lean MLNC/FieldInvA.lean
+ 5: MLNC/Spec9.lean TensorRanksII/NcrkPopcount.lean MLNC/FieldInvB.lean MLNC/Spec4.lean
+ 6: PaperIV/Thm13PR.lean MLNC/PrIface.lean MLNC/FieldInv.lean MLNC/CrOneAux.lean
+ 7: Bridge/Iface.lean MLNC/PopcountF.lean MLNC/PrConvAux.lean MLNC/Alt3Syz.lean
+ 8: MLNC/PrShift.lean MLNC/CrOne.lean MLNC/Dim3Exact.lean MLNC/HigherId.lean
+ 9: MLNC/PrReduce.lean MLNC/Spec6.lean MLNC/Kron.lean MLNC/Toeplitz.lean
+10: Bridge/Mmax.lean MLNC/HigherId2.lean MLNC/Wedge.lean MLNC/TightSup.lean
+11: MLNC/TightRanks.lean MLNC/Popcount.lean MLNC/PrUbMain.lean MLNC/PrPolyAux.lean
+12: MLNC/PrPoly.lean MLNC/PrConv.lean MLNC/PrAccount.lean MLNC/PrCons.lean
+13: MLNC/Main.lean PaperIII/Alt3.lean PaperIII/Generic.lean PaperIII/Defs.lean
+14: PaperIII/LinSpace.lean PaperIII/Lemma41.lean PaperIII/HigherId.lean PaperIII/H12.lean
+15: PaperIII/Thm12One.lean PaperIII/DeltaM.lean PaperIII/Thm12Two.lean PaperIII/ILog.lean
+16: PaperIII/Lemma41Two.lean PaperIII/Thm12Three.lean PaperIV/Cdq.lean TensorRanksII/NcrkRank2.lean
+17: PaperIII/Blocks.lean TensorRanksII/NcrkRank2Prim.lean TensorRanksII/NcrkG.lean PaperIV/Table2.lean
+18: PaperIII/Transpose.lean PaperIII/NormalForm.lean PaperIII/Lemma41Three.lean TensorRanksII/NcrkRank2Struct.lean
+19: PaperIII/LogGap.lean PaperIII/CompBlocks.lean TensorRanksII/NcrkGBound.lean PaperIV/Thm13Part2.lean
+20: PaperIII/Prop33.lean PaperIII/Lemma42.lean PaperIV/H12.lean PaperIV/Rig4Infra.lean
+21: PaperIII/Prop35.lean PaperIII/SuperLogSpaces.lean PaperIV/Rig4Dual.lean PaperVI/InstCert.lean
+22: PaperIII/Lemma34.lean PaperIV/Rig4Lin.lean
+23: PaperIII/Prop35Eight.lean PaperIV/Rig4M9a.lean
+24: PaperIII/MFour.lean PaperIV/Rig4M9.lean
+25: PaperIII/Alt3Class.lean PaperIII/TowerBounds.lean PaperIV/M9.lean
+26: PaperIII/FinalForms.lean PaperIV/Rig4RPQ.lean
+27: PaperIII/AnyField.lean PaperIV/Rig4Gen.lean
+28: PaperIII/SliceRank.lean PaperIV/Rig4A.lean
+29: PaperIV/Rig4B.lean
+30: PaperIV/Rig4C.lean
+31: PaperIV/Rig4D.lean
+32: PaperIV/Rig4E.lean
+33: PaperIV/Rig4F.lean
+34: PaperIV/Rig4Final.lean
+35: PaperVI/H13.lean
+36: PaperVI/Statements.lean
+37: PaperVI/GenCases.lean
+38: PaperVI/Seven.lean
+39: PaperVI/Span.lean
+40: PaperVI/Residual.lean
+41: PaperVI/M11QFacts.lean
+42: PaperVI/M11Upper.lean
+43: PaperVI/CompIneq.lean PaperVI/Lower.lean PaperVI/H17.lean
+44: PaperVI/Reduction.lean PaperVI/Instanton.lean
+45: PaperVI/Core9.lean
+46: PaperVI/Exact1213.lean
+47: PaperVII/Statements.lean PaperVICheck/AxPaperVI.lean
+48: PaperVII/PaperIIIBase.lean PaperVII/Laurent.lean
+49: PaperVII/MasterAux.lean
+50: PaperVII/MasterBlk.lean
+51: PaperVII/MasterPt.lean
+52: PaperVII/MasterPencil.lean
+53: PaperVII/MasterSchur.lean
+54: PaperVII/Adapt.lean
+55: PaperVII/MasterAbs1.lean
+56: PaperVII/MasterAbs.lean
+57: PaperVII/Step1.lean
+58: PaperVII/Step2.lean
+59: PaperVII/LogArith.lean
+60: PaperVII/SmallRanks.lean
+61: PaperVI/NoNamedInput.lean
+62: PaperVI/AnyFieldSR.lean
+63: PaperVICheck/AxNoNamedInput.lean
