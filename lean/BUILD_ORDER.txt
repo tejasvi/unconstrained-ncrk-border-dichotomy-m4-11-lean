@@ -63,4 +63,5 @@
 60: PaperVII/SmallRanks.lean
 61: PaperVI/NoNamedInput.lean
 62: PaperVI/AnyFieldSR.lean
-63: PaperVICheck/AxNoNamedInput.lean
+63: PaperVI/BorderTable.lean PaperVICheck/AxNoNamedInput.lean
+64: PaperVICheck/AxBorderTable.lean
