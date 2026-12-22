@@ -1,12 +1,13 @@
-# PaperVI — Lean 4 companion record (version 3)
+# PaperVI — Lean 4 companion record (version 4)
 
 A Lean 4 / Mathlib formalization of Theorem 1.1, Theorem 1.2(1)–(3) (including the slice-rank clause of Theorem 1.2(3)),
-the two inequalities of Lemma 3.1(1) and the rank data and constant border ranks of Theorem 1.3(3) of the paper below,
-all with no named input. Version 1 proved some of these results from
+the two inequalities of Lemma 3.1(1), Theorem 1.3(1) in the case `δ = 0`, and the rank data and constant border ranks
+of Theorem 1.3(3) of the paper below, all with no named input. Version 1 proved some of these results from
 named inputs (the cited base cases and Theorem 1.2(2)); version 2 proves those inputs, from modules of the Paper VII
 Lean record included byte-identically (see "What is new in version 2"). Theorem 1.2(2) is proved there by Paper VII's
-master step, a different route from this paper's. All statements are over infinite fields, except Theorem 1.3(3),
-which holds over every field, and the bounds `M(r) ≤ H*_17(r)` (with the slice-rank clause) and `M(r) ≤ H*_13(r)`,
+master step, a different route from this paper's. All statements are over infinite fields, except Theorem 1.3(1)
+for `δ = 0`, which is stated over every algebraically closed field (the paper's `F̄`), Theorem 1.3(3), which holds over
+every field, and the bounds `M(r) ≤ H*_17(r)` (with the slice-rank clause) and `M(r) ≤ H*_13(r)`,
 which are also stated over every field.
 
 > Tejasvi Singh Tomar, *Unconstrained Non-Commutative Rank Maxima Through Rank 13, a Constant-Rank Border
@@ -23,6 +24,36 @@ formalized" maps every Lean statement to the paper's numbered results.
 "[Tom26e]" is Paper V (`10.5281/zenodo.25482901`).
 
 License: Apache-2.0 (see `LICENSE`).
+
+## What is new in version 4
+
+Version 3 of this record is Zenodo `10.5281/zenodo.25544202` (concept `10.5281/zenodo.25494293`). Version 4 adds, with
+no named input, two modules, `lean/PaperVI/BorderPoly.lean` and `lean/PaperVI/BorderDelta0.lean`, with the check module
+`lean/PaperVICheck/AxBorderDelta0.lean`. All 141 Lean files of version 3 are unchanged (`lean/lakefile.toml` and
+`lean/BUILD_ORDER.txt` are replaced).
+
+- **Theorem 1.3(1) in the case `δ = 0`** (`thm13_1_delta0`, lines 130–141). Let `K` be an algebraically closed field
+  (the paper's `F̄`) and `M = (P B; C 0)` a linear matrix in three variables, given by the coefficient matrices `P i`,
+  `B i`, `C i` (`i : Fin 3`; at `z ∈ K³` the matrices are `∑ i, z i • P i`, etc.). If `B(z)` has rank `k_R`
+  (constant column rank) and `C(z)` has rank `k_Q` (constant row rank) at every `z ≠ 0`, and `crk M ≤ k_Q + k_R`,
+  that is `δ = crk M − (k_Q + k_R) = 0`, then `P = B W + A C` for constant matrices `W`, `A`, and
+  `ncrk M ≤ k_Q + k_R`. Here `crk M` and `ncrk M` are those of the matrix space spanned by the three coefficient
+  matrices of `M`. Empty borders (`k_R = 0` or `k_Q = 0`) are allowed.
+- **Proof route.** The paper proves this case with the vanishing `H¹(ℙ², 𝒪(d)) = 0` (lines 428–436; the bound on
+  `ncrk` is the compression of line 447). The Lean proof
+  uses no sheaf cohomology:
+  - `exists_poly_left_inv`: a matrix over `K[X]` that is injective at every point of `K` has a polynomial left
+    inverse (its maximal minors have no common root, so they generate the unit ideal of `K[X]`);
+  - `pencil_exists`, `pencil_unique`: on a pencil (two variables) with borders of constant full rank, a decomposition
+    `P = A C + B W` with constant `A`, `W` exists (a polynomial decomposition on one chart, whose degree is lowered
+    using the full rank of the borders at the remaining point) and is unique;
+  - `border_delta0`: on the lines `span(e₀ + c e₁, e₂)` the unique decompositions solve a linear system that is
+    affine in `c`, so they are polynomial in `c`; their coefficients of positive degree solve the homogeneous system
+    on `span(e₁, e₂)` and vanish, so one constant decomposition serves all lines;
+  - `ker_sub_range_of_rank_le`: `δ = 0` means `P(z)(ker C(z)) ⊆ im B(z)` at every `z ≠ 0`.
+- The case `δ = 1` of Theorem 1.3(1) and Theorem 1.3(2) are not formalized. The docstrings of the unchanged
+  `lean/PaperVI/Exact1213.lean` and `lean/PaperVI/Instanton.lean` still call Theorem 1.3(1) not formalized;
+  `BorderDelta0.lean` supersedes them for the case `δ = 0`.
 
 ## What is new in version 3
 
@@ -140,19 +171,20 @@ without them (names ending in `_final` or `_holds`).
 |---|---|
 | Toolchain | Lean `v4.35.0` (`lean/lean-toolchain`) |
 | Mathlib | `56a005855ea17e0b0958f73ec801ae140b0a1679` |
-| Modules | 141: 19 `lean/PaperVI/*.lean` (namespace `PaperVI`; `NoNamedInput.lean` and `AnyFieldSR.lean` are new in version 2, `BorderTable.lean` in version 3), 3 check modules (`lean/PaperVICheck/AxPaperVI.lean`, `AxNoNamedInput.lean` and the new `AxBorderTable.lean`), the vendored 24 `PaperIV`, 10 `TensorRanksII`, 37 `MLNC` and 2 `Bridge` modules of version 1, and 31 `PaperIII` and 15 `PaperVII` modules included from the Paper VII Lean record, version 2 |
-| Build | clean from-scratch build into an empty olean directory: 141/141 modules compiled, 0 errors, 0 warnings (`build_final/`) |
-| Axioms | 220/220 `#print axioms` lines (171 in `AxPaperVI`, 36 in `AxNoNamedInput`, 13 in `AxBorderTable`, which covers every declaration of `BorderTable.lean`) depend only on `[propext, Classical.choice, Quot.sound]` or a subset; they cover every `PaperVI` declaration of version 1 (`AxPaperVI`), and every declaration of `NoNamedInput.lean` and `AnyFieldSR.lean` with the theorems of the included modules that they use (`AxNoNamedInput`) |
+| Modules | 144: 21 `lean/PaperVI/*.lean` (namespace `PaperVI`; `NoNamedInput.lean` and `AnyFieldSR.lean` are new in version 2, `BorderTable.lean` in version 3, `BorderPoly.lean` and `BorderDelta0.lean` in version 4), 4 check modules (`lean/PaperVICheck/AxPaperVI.lean`, `AxNoNamedInput.lean`, `AxBorderTable.lean` and the new `AxBorderDelta0.lean`), the vendored 24 `PaperIV`, 10 `TensorRanksII`, 37 `MLNC` and 2 `Bridge` modules of version 1, and 31 `PaperIII` and 15 `PaperVII` modules included from the Paper VII Lean record, version 2 |
+| Build | clean from-scratch build into an empty olean directory: 144/144 modules compiled, 0 errors, 0 warnings (`build_final/`) |
+| Axioms | 287/287 `#print axioms` lines (171 in `AxPaperVI`, 36 in `AxNoNamedInput`, 13 in `AxBorderTable`, which covers every declaration of `BorderTable.lean`, and 67 in `AxBorderDelta0`, which covers every declaration of `BorderPoly.lean` and `BorderDelta0.lean`) depend only on `[propext, Classical.choice, Quot.sound]` or a subset; they cover every `PaperVI` declaration of version 1 (`AxPaperVI`), and every declaration of `NoNamedInput.lean` and `AnyFieldSR.lean` with the theorems of the included modules that they use (`AxNoNamedInput`) |
 | Forbidden constructs | no `sorry`, `admit`, `axiom` declarations, `native_decide`, `unsafe`, `implemented_by`, `extern`, `opaque` |
-| Review | version 1: three development audits (`audits/AUDIT_SUMMARY.md`) and a final audit of the release copy, its response and a delta check of the fixed copy (`audits/AUDIT_P6V1_FINAL_*.md`); version 2: an independent audit of the new module and the documentation changes, with response (`audits/AUDIT_V2_P4P6.md`, `audits/AUDIT_V2_P4P6_RESPONSE.md`), and a delta audit of the slice-rank and every-field forms (`audits/AUDIT_V2_P4P6_DELTA.md`, `audits/AUDIT_V2_P4P6_DELTA_RESPONSE.md`); version 3: an independent audit of the new module and the documentation (`audits/AUDIT_P6V3.md`, `audits/AUDIT_P6V3_RESPONSE.md`) |
+| Review | version 1: three development audits (`audits/AUDIT_SUMMARY.md`) and a final audit of the release copy, its response and a delta check of the fixed copy (`audits/AUDIT_P6V1_FINAL_*.md`); version 2: an independent audit of the new module and the documentation changes, with response (`audits/AUDIT_V2_P4P6.md`, `audits/AUDIT_V2_P4P6_RESPONSE.md`), and a delta audit of the slice-rank and every-field forms (`audits/AUDIT_V2_P4P6_DELTA.md`, `audits/AUDIT_V2_P4P6_DELTA_RESPONSE.md`); version 3: an independent audit of the new module and the documentation (`audits/AUDIT_P6V3.md`, `audits/AUDIT_P6V3_RESPONSE.md`); version 4: an independent audit of the two new modules and the documentation (`audits/AUDIT_P6V4.md`, `audits/AUDIT_P6V4_RESPONSE.md`) |
 
 ## Contents and provenance
 
-- `lean/PaperVI/` (19 modules, namespace `PaperVI`; `NoNamedInput.lean` and `AnyFieldSR.lean` are new in version 2, `BorderTable.lean` in version 3): the new formalization.
+- `lean/PaperVI/` (21 modules, namespace `PaperVI`; `NoNamedInput.lean` and `AnyFieldSR.lean` are new in version 2, `BorderTable.lean` in version 3, `BorderPoly.lean` and `BorderDelta0.lean` in version 4): the new formalization.
 - `lean/PaperVICheck/AxPaperVI.lean`: prints `#print axioms` for every `PaperVI` declaration of version 1;
   `lean/PaperVICheck/AxNoNamedInput.lean` (version 2) for every declaration of `NoNamedInput.lean` and `AnyFieldSR.lean`
   and the theorems of the included modules that they use; `lean/PaperVICheck/AxBorderTable.lean` (version 3) for every
-  declaration of `BorderTable.lean`.
+  declaration of `BorderTable.lean`; `lean/PaperVICheck/AxBorderDelta0.lean` (version 4) for every declaration of
+  `BorderPoly.lean` and `BorderDelta0.lean`.
 - **Vendored unchanged from the PaperIV Lean 4 companion record version 1** (Zenodo `10.5281/zenodo.25480026`, concept `10.5281/zenodo.25480024`). Each file is byte-identical to the file of the same path in that record:
   - `lean/PaperIV/`: 24 of its 25 modules. The unused module for the forms of Paper IV Theorem 1.3 with no named input is not included.
   - `lean/TensorRanksII/`: its 10 `Ncrk*` modules, which come from the TensorRanksII Lean record version 2, concept `10.5281/zenodo.25467098`.
@@ -176,7 +208,7 @@ without them (names ending in `_final` or `_holds`).
 The recorded build compiled each file directly with `lean` against a prebuilt Mathlib at the commit above.
 - Each file was compiled with one thread (`--threads=1`) and the options `-DElab.async=false -DautoImplicit=false -DrelaxedAutoImplicit=false`, at most four files at a time.
 - Every module was compiled from source, each once all its imports were compiled, at most four at a time; `lean/BUILD_ORDER.txt` lists a dependency order in waves of at most four files. So each module imported only oleans written earlier in the same run, plus the prebuilt Mathlib.
-- The recorded build of version 3 started from an empty olean directory.
+- The recorded build of version 4 started from an empty olean directory.
 
 `lean/lakefile.toml` is provided for convenience (`lake exe cache get && lake build`), but the recorded build did not go through Lake.
 
@@ -213,7 +245,8 @@ The recorded build compiled each file directly with `lean` against a prebuilt Ma
 | Lemma 3.1(2) | — | not formalized (not needed; see "Proof route") | |
 | Theorem 1.3(3), `crk = 10`, `ncrk = 12` | `inst_counterexample` | none (every field) | `Instanton` |
 | Theorem 1.3(3), constant border ranks `k_R = k_Q = 4` | `border_rank_B`, `border_rank_C` (rank `4` at every `(t, x, y) ≠ 0`) | none (every field) | `BorderTable` |
-| Theorem 1.3(1)–(2) | — | not formalized | |
+| Theorem 1.3(1), case `δ = 0`: `P = B W + A C` with constant `W`, `A`, and `ncrk M ≤ k_Q + k_R` | `thm13_1_delta0` (also `border_delta0`, from `P(z)(ker C(z)) ⊆ im B(z)`) | none (every algebraically closed field) | `BorderDelta0`, `BorderPoly` |
+| Theorem 1.3(1), case `δ = 1`; Theorem 1.3(2) | — | not formalized | |
 | Theorem 1.4 | — | not formalized | |
 
 Named inputs of version 1, all proved in version 2 (`NoNamedInput.lean`): `Base5 K` (`M(5) ≤ 7` over `K`,
@@ -222,7 +255,7 @@ Named inputs of version 1, all proved in version 2 (`NoNamedInput.lean`): `Base5
 `h17Base'_holds`). No named input remains.
 
 **Not formalized:**
-- Theorem 1.3(1)–(2).
+- Theorem 1.3(1) in the case `δ = 1`, and Theorem 1.3(2).
 - Theorem 1.4: `M_{F,4}(11) = 16`.
 - The clause `Δ_Q = 0 ⇒ p = 0` of Lemma 3.1(1), as a separate statement.
 - The Schur-complement reduction of Lemma 3.1(2). It is not needed: see the proof route below.

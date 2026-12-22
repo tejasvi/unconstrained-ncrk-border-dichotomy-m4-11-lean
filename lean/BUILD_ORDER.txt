@@ -22,9 +22,9 @@
 19: PaperIII/LogGap.lean PaperIII/CompBlocks.lean TensorRanksII/NcrkGBound.lean PaperIV/Thm13Part2.lean
 20: PaperIII/Prop33.lean PaperIII/Lemma42.lean PaperIV/H12.lean PaperIV/Rig4Infra.lean
 21: PaperIII/Prop35.lean PaperIII/SuperLogSpaces.lean PaperIV/Rig4Dual.lean PaperVI/InstCert.lean
-22: PaperIII/Lemma34.lean PaperIV/Rig4Lin.lean
-23: PaperIII/Prop35Eight.lean PaperIV/Rig4M9a.lean
-24: PaperIII/MFour.lean PaperIV/Rig4M9.lean
+22: PaperIII/Lemma34.lean PaperIV/Rig4Lin.lean PaperVI/BorderPoly.lean
+23: PaperIII/Prop35Eight.lean PaperIV/Rig4M9a.lean PaperVI/BorderDelta0.lean
+24: PaperIII/MFour.lean PaperIV/Rig4M9.lean PaperVICheck/AxBorderDelta0.lean
 25: PaperIII/Alt3Class.lean PaperIII/TowerBounds.lean PaperIV/M9.lean
 26: PaperIII/FinalForms.lean PaperIV/Rig4RPQ.lean
 27: PaperIII/AnyField.lean PaperIV/Rig4Gen.lean
