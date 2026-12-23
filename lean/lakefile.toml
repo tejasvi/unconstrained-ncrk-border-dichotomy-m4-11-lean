@@ -1,5 +1,5 @@
 name = "PaperVI"
-version = "4.0.0"
+version = "5.0.0"
 defaultTargets = ["TensorRanksII", "MLNC", "PaperIV", "Bridge", "PaperVI", "PaperIII", "PaperVII", "PaperVICheck"]
 
 [leanOptions]

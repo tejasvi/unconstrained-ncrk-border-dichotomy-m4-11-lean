@@ -1,20 +1,20 @@
-# Verification summary (release copy, version 4)
+# Verification summary (release copy, version 5)
 
 | Check | Result |
 |---|---|
-| Forbidden tokens (`sorry`, `admit`, `axiom` declarations, `native_decide`, `unsafe`, `implemented_by`, `extern`, `opaque`) in the 144 Lean files (comments excluded) | 0 |
-| Final build `build_final`: modules with exit code 0 | 144/144 |
-| Compiler output (errors or warnings) of the 140 library modules | none (non-empty outputs: `PaperVICheck_AxBorderDelta0.out`, `PaperVICheck_AxBorderTable.out`, `PaperVICheck_AxNoNamedInput.out`, `PaperVICheck_AxPaperVI.out`, the `#print axioms` output) |
-| `#print axioms` lines in the 4 check modules within `[propext, Classical.choice, Quot.sound]` (exactly these three: 243; a proper subset or none: 44) | 287/287 |
-| Lean files whose SHA-256 equals the hash recorded by the build (`build_final/SOURCES.sha256`) | 144/144 |
+| Forbidden tokens (`sorry`, `admit`, `axiom` declarations, `native_decide`, `unsafe`, `implemented_by`, `extern`, `opaque`) in the 146 Lean files (comments excluded) | 0 |
+| Final build `build_final`: modules with exit code 0 | 146/146 |
+| Compiler output (errors or warnings) of the 141 library modules | none (non-empty outputs: `PaperVICheck_AxBorderDelta0.out`, `PaperVICheck_AxBorderTable.out`, `PaperVICheck_AxEveryField.out`, `PaperVICheck_AxNoNamedInput.out`, `PaperVICheck_AxPaperVI.out`, the `#print axioms` output) |
+| `#print axioms` lines in the 5 check modules within `[propext, Classical.choice, Quot.sound]` (exactly these three: 251; a proper subset or none: 45) | 296/296 |
+| Lean files whose SHA-256 equals the hash recorded by the build (`build_final/SOURCES.sha256`) | 146/146 |
 | Internal paths or host names anywhere in the release | 0 |
 
 ## Byte identity
 
-- (a) Unchanged from the released version-3 tree (10.5281/zenodo.25544202): 141/141 files byte-identical (no version-3 file changed or missing).
-- (b) No new included files; the files included from the Paper VII Lean record v2 (10.5281/zenodo.25511722) are those of version 3, unchanged.
-- (c) New files: `PaperVI/BorderDelta0.lean`, `PaperVI/BorderPoly.lean`, `PaperVICheck/AxBorderDelta0.lean`.
-- Check modules: the check modules of versions 1–3 are unchanged (in (a)); the new check module is in (c).
+- (a) Unchanged from the released version-4 tree (10.5281/zenodo.25546504): 144/144 files byte-identical (no version-4 file changed or missing).
+- (b) No new included files; the files included from the Paper VII Lean record v2 (10.5281/zenodo.25511722) are those of version 4, unchanged.
+- (c) New files: `PaperVI/EveryField.lean`, `PaperVICheck/AxEveryField.lean`.
+- Check modules: the check modules of versions 1–4 are unchanged (in (a)); the new check module is in (c).
 
 The files included from the Paper VII Lean record, version 2 (Zenodo `10.5281/zenodo.25511722`), with the path of
 the identical file there:
@@ -68,7 +68,7 @@ the identical file there:
 | `lean/PaperVII/Step1.lean` | `703621c7f9938ea77f245ab1b15f7598b2a307d45764e89a50798d039583dce1` |
 | `lean/PaperVII/Step2.lean` | `d1cf163f797909330e6e6ec2bf2ded59341c59b296ed3d7da5d86c33e7cba941` |
 
-## Lean sources (31267 lines)
+## Lean sources (31506 lines)
 
 | File | Lines | SHA-256 |
 |---|---:|---|
@@ -172,6 +172,7 @@ the identical file there:
 | `lean/PaperVI/BorderTable.lean` | 150 | `8246a34fff8fd2d15e36a044a822fe24247106fe07d5008950b7cf4a5af8d3bd` |
 | `lean/PaperVI/CompIneq.lean` | 364 | `213e39c0a5e59e1b46d52f9b31292bb4254e701736a5fa2c40013ba4be87f719` |
 | `lean/PaperVI/Core9.lean` | 214 | `9e58c18ef73dd31816ae4b0ba04e051930fa1719200e96f95c50835fc2a1a8c7` |
+| `lean/PaperVI/EveryField.lean` | 221 | `c6b44c2662950b3afa5ff8eb5eee9622848febbd7402b3bcc152772026132101` |
 | `lean/PaperVI/Exact1213.lean` | 87 | `cf83ee5f2c5186fbf9d7db5b697214b5b70ac705d548fe057591c92604c0551e` |
 | `lean/PaperVI/GenCases.lean` | 421 | `e85b5e24126a0eea916b44aeac600d5f9f2195aff12beb6ec45367208c0f6598` |
 | `lean/PaperVI/H13.lean` | 174 | `cc1270c2665d05e37c7111e561ef000ea86b15459600c886c7077c313aba1584` |
@@ -189,6 +190,7 @@ the identical file there:
 | `lean/PaperVI/Statements.lean` | 92 | `d55ebc94def13fe7844e95c2fd0432ddffd13a0387faba7a5927048a665ae1b0` |
 | `lean/PaperVICheck/AxBorderDelta0.lean` | 76 | `07f3415d110f8e9f33aa99f4e0c011c80ff8f3c7435c9d97e5fa11b059bf3b59` |
 | `lean/PaperVICheck/AxBorderTable.lean` | 22 | `66ed1830b8def58aef289d8539eff3109e0fc6c9c6ee44a3bc341b52e72ff758` |
+| `lean/PaperVICheck/AxEveryField.lean` | 18 | `b52d7b76e7a5e6fc5219267f5ab2b4722f89e05db83a1d9c3996406932d69016` |
 | `lean/PaperVICheck/AxNoNamedInput.lean` | 47 | `781607fad007cc73a70911da0a6f52ea062ef7cf02d8b0bd51f9432cb0692a0e` |
 | `lean/PaperVICheck/AxPaperVI.lean` | 181 | `66a50d1faed12ee7a1686243de13ac92b43d6ae26d14a426a65fb9fe29873aa7` |
 | `lean/PaperVII/Adapt.lean` | 111 | `66728678d67a6de1654303252aa15be23b59758634b195ed0076ffdb5af457b1` |
